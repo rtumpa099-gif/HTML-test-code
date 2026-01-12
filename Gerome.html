@@ -2,11 +2,62 @@
 
 <html>
 <head>
-  <title>Hello, World!</title>
+  <title>Online-Calculator</title>
 </head>
 <body>
-  <h1>
-    Hello, World!
-  </h1>
+  <meta charset="UTF-8">
+  <button id="onlinecalculator">calculator</button>
+  <button id="refresh">Back</button>
+  <script>
+  document.getElementById("onlinecalculator").onclick = () =>{
+    calculator();
+    onlinecalculator.remove();
+  }
+  document.getElementById("refresh").onclick = () =>location.reload();
+  function calculator(){
+  let result = document.createElement('p');
+  document.body.appendChild(result);
+  let num1 = document.createElement('input');
+  let num2 = document.createElement('input');
+  document.body.appendChild(num1);
+  document.body.appendChild(num2);
+  let reset = document.createElement('button');
+  reset.textContent = 'AC';
+  let sum = document.createElement('button');
+  sum.textContent = '+';
+  let diff = document.createElement('button');
+  diff.textContent = '-';
+  let mul = document.createElement('button');
+  mul.textContent = '×';
+  let div = document.createElement('button');
+  div.textContent = '÷';
+  document.body.appendChild(reset);
+  document.body.appendChild(sum);
+  document.body.appendChild(diff);
+  document.body.appendChild(mul);
+  document.body.appendChild(div);
+  sum.onclick = () =>calculate(1);
+  diff.onclick = () =>calculate(2);
+  mul.onclick = () =>calculate(3);
+  div.onclick = () =>calculate(4);
+  reset.onclick = () =>calculate(5);
+  function calculate(operator){
+    let number1 = parseFloat(num1.value) || 0;
+    let number2 = parseFloat(num2.value) || 0;
+    switch(operator){
+    case 1: result.textContent = "= " + (number1 + number2); break;
+    case 2: result.textContent = "= " + (number1 - number2); break;
+    case 3: result.textContent = "= " + (number1 * number2); break;
+    case 4: result.textContent = "= " + (number1 / number2); break;
+    case 5: {
+      num1.value = "";
+      num2.value = "";
+      result.textContent = "";
+      break;
+    }
+    }
+  }
+  }
+  </script>
 </body>
 </html>
